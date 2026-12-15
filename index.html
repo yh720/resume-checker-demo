@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내가 한 일 · 점검기 — 무료 라이트 (1단계)</title>
+<meta name="description" content="자소서 한 문장을 역할·행동·근거 세 칸으로 갈라 보는 무료 라이트 버전. 경험 1건·항목 3개까지. 가입 없음, 서버 전송 없음, 저장 없음.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F6F2E9">
+<meta name="robots" content="index,follow">
+<style>
+/* =========================================================================
+   내가 한 일 · 점검기 — 무료 라이트 (1단계)
+   유료판(내가한일_자소서_점검기.html)과 같은 화면 규칙을 씁니다.
+   외부 요청 0 / 브라우저 저장소 0 / 입력값은 이 페이지 안에서만 계산됩니다.
+   ========================================================================= */
+:root{
+  --paper:#F6F2E9;
+  --card:#FFFDF7;
+  --ink:#17191B;
+  --body:#3A3F42;
+  --muted:#6C7175;
+  --rule:#DBD3C2;
+  --rule-2:#BFB4A0;
+  --seal:#A3342A;
+  --seal-bg:#F1E2DC;
+  --mark:#EFE5CC;
+  --w:648px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--body);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+  font-size:15.5px;line-height:1.74;letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;
+}
+h1,h2,h3,h4{color:var(--ink);letter-spacing:-.028em;line-height:1.3}
+p{margin:0 0 14px}
+a{color:var(--ink)}
+b,strong{font-weight:700}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* ---- 상단 ---- */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top-in{max-width:var(--w);margin:0 auto;display:flex;align-items:center;gap:10px;padding:13px 20px}
+.brand{font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.brand i{font-style:normal;color:var(--rule-2);margin:0 3px}
+.badge{margin-left:auto;flex:0 0 auto;font-size:10.5px;letter-spacing:.1em;font-weight:700;color:var(--seal);border:1px solid var(--seal);background:var(--seal-bg);border-radius:2px;padding:2px 7px}
+
+/* ---- 본문 틀 ---- */
+.view{max-width:var(--w);margin:0 auto;padding:32px 20px 72px}
+footer.foot{max-width:var(--w);margin:0 auto;padding:14px 20px 44px;font-size:11.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--rule)}
+footer.foot p{margin:0 0 6px}
+
+/* ---- 소개 ---- */
+.kicker{margin:0 0 16px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);font-weight:700}
+h1{font-size:clamp(25px,6.4vw,36px);line-height:1.27;margin:0 0 16px;font-weight:700}
+h1 em{font-style:normal;box-shadow:inset 0 -.3em 0 var(--mark)}
+.lede{font-size:15.5px;line-height:1.78;color:var(--body);margin:0 0 20px;max-width:33em}
+.meta-strip{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 26px;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:12px;color:var(--muted)}
+.meta-strip span{display:inline-flex;align-items:center;gap:6px}
+.meta-strip span::before{content:"";width:4px;height:4px;background:var(--rule-2);border-radius:50%}
+
+/* ---- 버튼 ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:1px solid var(--ink);border-radius:3px;background:var(--ink);color:#FBF7EE;font:inherit;font-size:15px;font-weight:700;letter-spacing:-.02em;cursor:pointer;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-2)}
+.btn.small{min-height:38px;padding:0 13px;font-size:12.5px;font-weight:600}
+.btn.small.ghost{color:var(--body)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.wide{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* ---- 경험 블록 ---- */
+.blockhd{display:flex;align-items:baseline;gap:8px;margin:0 0 14px;padding-top:11px;border-top:1px solid var(--ink)}
+.blockhd h2{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.blockhd .n{margin-left:auto;font-size:11px;color:var(--muted);letter-spacing:-.01em}
+.blockhd .n b{color:var(--ink)}
+.field{margin:0 0 20px}
+.field > label,.field > .lab{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:0 0 5px}
+.field .no{display:inline-block;font-size:10px;letter-spacing:.08em;color:var(--seal);font-weight:700;margin-right:5px}
+.field .hint{display:block;font-size:12.5px;color:var(--muted);line-height:1.62;margin:5px 0 0}
+.input,.area{width:100%;background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:10px 12px;font:inherit;font-size:15px;color:var(--ink);line-height:1.62}
+.area{min-height:70px;resize:vertical;display:block}
+.input::placeholder,.area::placeholder{color:#A6A9A8}
+.input:focus,.area:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.seg{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+@media(min-width:560px){.seg{grid-template-columns:1fr 1fr 1fr 1fr}}
+.seg button{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:9px 11px;font:inherit;font-size:13px;color:var(--body);cursor:pointer;text-align:left;line-height:1.35;min-height:44px}
+.seg button b{display:block;color:var(--ink);font-size:13px}
+.seg button small{display:block;font-size:11px;color:var(--muted)}
+.seg button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* 잠긴 칸 */
+.locked{margin:0 0 22px;padding:12px 14px;border:1px dashed var(--rule-2);border-radius:3px;background:#F4F0E6}
+.locked p{margin:0 0 10px;font-size:12.5px;line-height:1.66;color:var(--muted)}
+.locked b{color:var(--ink)}
+.locked .row{gap:8px}
+.locked a{font-size:12.5px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.actions{display:grid;gap:8px;margin:0 0 10px}
+@media(min-width:560px){.actions{grid-template-columns:1.2fr 1fr}}
+.actions .btn{min-height:50px}
+.note{margin:0;font-size:12px;color:var(--rule-2);line-height:1.6}
+
+/* ---- 결과 ---- */
+.result{margin:34px 0 0}
+.rhd{display:flex;align-items:flex-start;gap:10px;margin:0 0 14px;padding-top:11px;border-top:1px solid var(--ink)}
+.rhd h2{margin:0;font-size:15px}
+.rhd .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px}
+.stamp{margin-left:auto;flex:0 0 auto;transform:rotate(-5deg);border:2px solid var(--seal);color:var(--seal);border-radius:3px;padding:4px 8px;font-size:9.5px;letter-spacing:.14em;font-weight:700;line-height:1.25;text-align:center;opacity:.85}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);border-radius:3px;overflow:hidden;margin:0 0 8px;background:var(--card)}
+.counts > div{padding:12px 10px 11px;border-right:1px solid var(--rule)}
+.counts > div:last-child{border-right:0}
+.counts b{display:block;font-size:22px;line-height:1.15;color:var(--ink);font-weight:700}
+.counts span{font-size:11px;color:var(--muted);letter-spacing:-.01em}
+.counts-cap{margin:0 0 26px;font-size:11.5px;color:var(--rule-2)}
+.block{margin:0 0 28px;position:relative}
+.block-h{display:flex;align-items:baseline;gap:7px;margin:0 0 10px;padding-top:11px;border-top:1px solid var(--ink)}
+.block-h .sym{font-size:10px;color:var(--seal);line-height:1}
+.block-h h3{margin:0;font-size:12px;letter-spacing:.1em;color:var(--ink);text-transform:uppercase}
+.block-h .n{margin-left:auto;font-size:11px;color:var(--muted)}
+.item{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--rule)}
+.item:first-of-type{border-top:0;padding-top:2px}
+.item .k{flex:0 0 auto;width:12px;text-align:center;font-size:9px;line-height:2.1;color:var(--seal)}
+.item p{margin:0;font-size:14.5px;line-height:1.66;color:var(--ink);overflow-wrap:anywhere}
+.item .lab{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;letter-spacing:.01em}
+.item .why{display:block;font-size:12.5px;line-height:1.6;color:var(--muted);margin-top:3px}
+.item.hold p{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--seal);text-decoration-thickness:1px}
+.item.empty p{color:var(--muted)}
+.q{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.q:first-of-type{border-top:0;padding-top:2px}
+.q .no{flex:0 0 auto;font-size:10.5px;letter-spacing:.08em;font-weight:700;color:var(--seal);padding-top:5px}
+.q p{margin:0;font-size:15.5px;color:var(--ink);font-weight:700;line-height:1.5;letter-spacing:-.015em}
+.q .why{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:4px;letter-spacing:0}
+
+/* ---- AI 지시문 ---- */
+.ai{margin:0 0 30px;padding:14px;border:1px solid var(--rule);border-radius:3px;background:var(--card)}
+.ai h3{margin:0 0 6px;font-size:13.5px}
+.ai p{margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.66}
+.ai .row{margin:0 0 0}
+.ai .fallback{margin:12px 0 0;padding:10px;border:1px solid var(--rule);border-radius:3px;background:#F4F0E6}
+.ai .fallback textarea{width:100%;min-height:190px;background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:10px;font:inherit;font-size:12.5px;line-height:1.75;color:var(--ink)}
+.ai .fallback p{margin:0 0 8px;font-size:12px;color:var(--body)}
+
+/* ---- CTA ---- */
+.cta-box{margin:0 0 20px;border:1px solid var(--ink);border-radius:3px;background:var(--seal-bg);padding:16px}
+.cta-box h3{margin:0 0 8px;font-size:15px}
+.cta-box p{margin:0 0 12px;font-size:13px;color:var(--body);line-height:1.7}
+.cta-box ul{margin:0 0 14px;padding:0 0 0 16px;font-size:13px;line-height:1.7;color:var(--body)}
+.cta-box li{margin:0 0 4px}
+.buy{display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:560px){.buy{grid-template-columns:repeat(3,1fr)}}
+.buy a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:3px;background:var(--card);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;text-align:center}
+.buy a.primary{background:var(--ink);color:#FBF7EE}
+.cta-note{margin:10px 0 0;font-size:11.5px;color:var(--muted)}
+
+/* ---- 워터마크 · 토스트 ---- */
+.wm{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;opacity:.55}
+.wm span{position:absolute;left:-20%;top:34%;width:140%;transform:rotate(-18deg);font-size:11px;letter-spacing:.3em;color:var(--rule-2);white-space:nowrap;text-align:center}
+.result > *:not(.wm){position:relative;z-index:1}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#FBF7EE;font-size:13px;padding:11px 16px;border-radius:3px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 6px 20px rgba(23,25,27,.18)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+@media (max-width:390px){
+  .top-in{padding:12px 16px}
+  .brand{font-size:12.5px}
+  .view{padding:26px 16px 64px}
+  footer.foot{padding-left:16px;padding-right:16px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top">
+  <div class="top-in">
+    <span class="brand">내가 한 일<i>·</i>점검기</span>
+    <span class="badge">무료 라이트 · 1단계</span>
+  </div>
+</header>
+
+<main id="main">
+  <section class="view">
+    <p class="kicker">경험 하나 · 항목 3개</p>
+    <h1>“주도했습니다”라고 썼다면,<br>내가 직접 <em>한 일</em>부터.</h1>
+    <p class="lede">지원서에 쓴 문장 하나를 넣고 역할·행동·근거 세 칸을 채우면, <b>남길 사실</b>과 <b>보류할 주장</b>, 면접에서 다시 물을 <b>질문 3개</b>가 남습니다. 가입도 로그인도 없습니다.</p>
+
+    <div class="meta-strip">
+      <span>경험 1건</span>
+      <span>항목 3개</span>
+      <span>서버 전송 없음</span>
+      <span>저장 안 함</span>
+    </div>
+
+    <div class="blockhd">
+      <h2>경험 1건 점검</h2>
+      <span class="n">항목 <b id="itemCount">0</b> / 3</span>
+    </div>
+
+    <div class="field">
+      <label for="draft">초안 — 지원서에 쓴 문장 그대로</label>
+      <textarea id="draft" class="area" rows="3" placeholder="예: 행사 접수 절차를 개선해 중복 신청 오류를 절반으로 줄였습니다."></textarea>
+      <span class="hint">이 문장은 점검 대상입니다. 도구는 문장을 고치지 않고, 남길 것과 보류할 것을 나눕니다.</span>
+    </div>
+
+    <div class="field">
+      <span class="lab"><span class="no">①</span>역할 — 이 일은 누가 했나요?</span>
+      <div class="seg" id="roleGroup" role="group" aria-label="역할 선택">
+        <button type="button" data-role="me" aria-pressed="false"><b>내가 했다</b><small>판단과 실행을 내가 맡음</small></button>
+        <button type="button" data-role="team" aria-pressed="false"><b>함께 했다</b><small>여럿이 나눠 함</small></button>
+        <button type="button" data-role="other" aria-pressed="false"><b>다른 사람이 했다</b><small>내 몫은 따로 적어야 함</small></button>
+        <button type="button" data-role="unknown" aria-pressed="false"><b>모른다</b><small>확인이 필요함</small></button>
+      </div>
+      <span class="hint">‘모른다’도 고를 수 있습니다. 모르는 것을 모른다고 표시해야 다음 확인 항목이 생깁니다.</span>
+    </div>
+
+    <div class="field">
+      <label for="action"><span class="no">②</span>내가 직접 한 일 — 동작 하나</label>
+      <textarea id="action" class="area" rows="2" placeholder="예: 이름과 연락처 뒤 4자리가 같은 후보를 표시한 표를 만들어 담당자에게 전달했습니다."></textarea>
+      <span class="hint">상황이 아니라 내가 한 동작을 씁니다. 팀 일이면 내가 맡은 몫만.</span>
+    </div>
+
+    <div class="field">
+      <label for="evidence"><span class="no">③</span>확인할 근거 — 숫자와 남아 있는 것</label>
+      <textarea id="evidence" class="area" rows="2" placeholder="예: 접수 1,240건 중 34건 표시 · 표 파일과 전달 메일 남음"></textarea>
+      <span class="hint">숫자에는 출처(화면·표·집계 파일)를 함께 적습니다. 없으면 ‘없음’이라고 적어 주세요.</span>
+    </div>
+
+    <div class="locked">
+      <p><b>무료판은 항목 3개까지입니다.</b> 상황·맡은 일·확인된 결과, 두 번째 경험, 직무별 사례 6건, 질문 12개, A4 4쪽 인쇄 연습지는 전체판에 있습니다.</p>
+      <div class="row">
+        <a href="https://litt.ly/younghoon_studio/sale/SkgJrxa" target="_blank" rel="noopener">전체판 보기 (리틀리)</a>
+        <a href="https://www.groble.im/products/8bs67f" target="_blank" rel="noopener">그로블</a>
+        <a href="https://www.latpeed.com/products/-zEy9" target="_blank" rel="noopener">래피드</a>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="runBtn">이 경험 1건 점검하기</button>
+      <button class="btn ghost" type="button" id="exampleBtn">예시로 채워 보기</button>
+    </div>
+    <p class="note">점검은 입력한 값과 표현 사전(범위·주도·숫자)으로만 합니다. 합격 확률·적합도 점수는 만들지 않습니다.</p>
+
+    <section class="result" id="result" hidden aria-live="polite">
+      <div class="wm" aria-hidden="true"><span>무료판 · 1단계 · litt.ly/younghoon_studio</span></div>
+      <div class="rhd">
+        <h2>점검 결과<span class="sub" id="resultSub">경험 1건 · 무료판은 1단계만</span></h2>
+        <span class="stamp">무료판<br>1단계</span>
+      </div>
+
+      <div class="counts">
+        <div><b id="cFacts">0</b><span>남길 사실</span></div>
+        <div><b id="cChecks">0</b><span>확인할 것</span></div>
+        <div><b id="cHolds">0</b><span>보류할 주장</span></div>
+      </div>
+      <p class="counts-cap">점수가 아닙니다. 개수는 ‘몇 가지를 다시 볼지’만 알려 줍니다.</p>
+
+      <div class="block" id="bFacts">
+        <div class="block-h"><span class="sym">●</span><h3>남길 사실</h3><span class="n" id="nFacts"></span></div>
+        <div id="lFacts"></div>
+      </div>
+      <div class="block" id="bChecks">
+        <div class="block-h"><span class="sym">○</span><h3>확인할 것</h3><span class="n" id="nChecks"></span></div>
+        <div id="lChecks"></div>
+      </div>
+      <div class="block" id="bHolds">
+        <div class="block-h"><span class="sym">◆</span><h3>보류할 주장</h3><span class="n" id="nHolds"></span></div>
+        <div id="lHolds"></div>
+      </div>
+      <div class="block" id="bAsks">
+        <div class="block-h"><span class="sym">▶</span><h3>면접에서 다시 물을 질문</h3><span class="n">3개</span></div>
+        <div id="lAsks"></div>
+      </div>
+
+      <div class="ai">
+        <h3>AI 에이전트에게 초안을 맡기기 전에</h3>
+        <p>빈칸과 근거를 먼저 잠그는 3단계 질문 프롬프트를 복사합니다. <b>지시문과 빈칸만</b> 복사되고, 여기에 쓴 문장은 들어가지 않습니다. 붙여 넣을 때도 가상 정보만 쓰세요.</p>
+        <div class="row">
+          <button class="btn small" type="button" id="promptBtn">AI용 3단계 지시문 복사</button>
+        </div>
+        <div class="fallback" id="fallback" hidden>
+          <p>복사가 막혔습니다. 아래 상자를 길게 눌러 직접 복사해 주세요.</p>
+          <textarea id="promptText" readonly aria-label="복사할 지시문"></textarea>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <h3>여기까지가 무료판입니다</h3>
+        <p>전체판은 같은 경험을 <b>3단계</b>로 끝까지 봅니다. 무료판에서 나온 세 줄을 그대로 들고 가서 이어 쓰면 됩니다.</p>
+        <ul>
+          <li>상황·맡은 일·직접 정한 것·확인된 결과까지 5칸 점검</li>
+          <li>직무별 가상 사례 6건(근거 충분/부족 각 1건), 질문 12개</li>
+          <li>AI 지시문 3종 · 보관용 4줄 · .txt 내보내기 · A4 4쪽 인쇄 연습지</li>
+        </ul>
+        <div class="buy">
+          <a class="primary" href="https://litt.ly/younghoon_studio/sale/SkgJrxa" target="_blank" rel="noopener">리틀리에서 보기</a>
+          <a href="https://www.groble.im/products/8bs67f" target="_blank" rel="noopener">그로블</a>
+          <a href="https://www.latpeed.com/products/-zEy9" target="_blank" rel="noopener">래피드</a>
+        </div>
+        <p class="cta-note">설치·로그인 없이 받은 HTML 파일로 열립니다. 가격과 구성은 판매 페이지에서 확인해 주세요.</p>
+      </div>
+
+      <div class="row">
+        <button class="btn ghost small" type="button" id="clearBtn">입력 지우기</button>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><b>내가 한 일 · 점검기</b> — 자소서 문장에서 근거 있는 ‘내가 한 일’만 남기는 도구. 이 화면은 무료 라이트(1단계)입니다.</p>
+  <p>이 파일은 외부로 요청을 보내지 않습니다. 입력한 내용은 저장하지 않고, 새로고침하면 사라집니다.</p>
+  <p>판정은 입력값과 표현 사전으로만 하며, 합격 확률·직무 적합도를 계산하지 않고 합격을 보장하지 않습니다. 첨삭·코칭 상품이 아닙니다.</p>
+</footer>
+
+<noscript><p style="max-width:648px;margin:0 auto 40px;padding:0 20px;font-size:13px">이 페이지는 자바스크립트로 점검합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+'use strict';
+/* =========================================================================
+   1) 점검 엔진 — DOM 없이 동작합니다. 입력값 + 표현 사전으로만 판정하며
+      점수·합격 확률·적합도를 계산하지 않습니다. (유료판 core.js와 같은 규칙)
+   ========================================================================= */
+var MAX_ITEMS = 3;   /* 무료판: 항목 3개까지 */
+var MAX_BLOCKS = 1;  /* 무료판: 경험 1건까지 */
+
+var SCOPE_WORDS = ['전체', '전부', '완전', '최초', '유일', '100%', '전사', '처음으로', '모두의'];
+var LEAD_WORDS = ['주도', '이끌', '총괄', '리드', '주관'];
+var NUMBER_RE = /(\d[\d,]*\s*(%|퍼센트|프로|배|건|명|원|시간|일|점|위))|절반|두\s?배|세\s?배|몇\s?배/;
+/* 남아 있는 것(산출물)을 가리키는 말만 찾습니다. '표시'·'발표'처럼 '표'가 든 낱말을
+   산출물로 잘못 읽지 않도록 '표'는 '표 파일·표를·표로·테이블'처럼 붙여 쓸 때만 봅니다. */
+var ARTIFACT_RE = /(로그|메일|파일|화면|기록|문서|스크린샷|캡처|리포트|보고서|엑셀|시트|노션|위키|대시보드|테이블|명단|표\s?파일|표를|표로|집계표)/;
+var NONE_RE = /^(없음|없다|없습니다|모름|몰라|모릅니다|없어요)\.?$/;
+
+var ROLES = [
+  {id: 'me', name: '내가 했다'},
+  {id: 'team', name: '함께 했다'},
+  {id: 'other', name: '다른 사람이 했다'},
+  {id: 'unknown', name: '모른다'}
+];
+
+var EXAMPLE = {
+  role: 'me',
+  draft: '행사 접수 절차를 개선해 중복 신청 오류를 절반으로 줄였습니다.',
+  action: '이름과 연락처 뒤 4자리가 같은 후보 34건을 표시한 표를 만들어 담당자에게 전달했습니다.',
+  evidence: '접수 1,240건 중 34건 후보 표시 · 실제 중복은 아직 집계하지 않음'
+};
+
+var FREE_PROMPT = [
+  '[내 경험 잠그기 — 3단계 질문 프롬프트]',
+  '',
+  '아래 순서를 지켜 줘. 순서를 바꾸거나 세 단계를 한 번에 하지 마.',
+  '회사명·실명·연락처·실제 고객 정보는 넣지 않습니다. 가상 정보만 씁니다.',
+  '',
+  '1) 빈칸 확인 — 내가 붙여 넣은 메모에서 (a) 내가 직접 한 일 (b) 내가 직접 정한 것 (c) 확인 가능한 근거',
+  '   세 칸이 채워졌는지만 표시해 줘. 빈칸은 "(모름)"으로 남기고 절대 채우지 마.',
+  '',
+  '2) 질문 3개 — 아직 문장을 쓰지 말고, 빈칸을 채우려면 내가 답해야 할 질문만 세 개 물어봐.',
+  '   면접에서 그대로 다시 물을 수 있는 형태로. 내 답을 추측해서 대신 쓰지 마.',
+  '',
+  '3) 그다음에 초안 — 내가 2)에 답한 뒤에만, 그 답에 들어 있는 내용만 써서 세 줄로 정리해 줘.',
+  '   답에 없는 숫자·성과·직책은 넣지 말고, 빠진 곳은 "자료 없음"으로 표시해 줘.',
+  '   제출용 완성 문장이 아니라 확인용 메모로 남겨 줘.',
+  '',
+  '[여기에 가상 메모를 붙여 넣으세요]',
+  '경험:',
+  '내가 한 일:',
+  '내가 정한 것:',
+  '확인 가능한 근거:'
+].join('\n');
+
+function t(v) { return (v === null || v === undefined) ? '' : String(v).trim(); }
+function filled(v) { return t(v).length > 0; }
+function roleName(id) { for (var i = 0; i < ROLES.length; i++) { if (ROLES[i].id === id) return ROLES[i].name; } return ''; }
+function matched(text, list) {
+  var out = [];
+  for (var i = 0; i < list.length; i++) { if (text.indexOf(list[i]) >= 0) out.push(list[i]); }
+  return out;
+}
+function mentionsNumber(text) { return NUMBER_RE.test(t(text)); }
+function evidenceGiven(ev) { return filled(ev) && !NONE_RE.test(t(ev)); }
+
+function countItems(s) {
+  var n = 0;
+  if (filled(s.role)) n++;
+  if (filled(s.action)) n++;
+  if (filled(s.evidence)) n++;
+  return n > MAX_ITEMS ? MAX_ITEMS : n;
+}
+
+function evaluate(s) {
+  s = s || {};
+  var role = t(s.role), draft = t(s.draft), action = t(s.action), ev = t(s.evidence);
+  var text = [draft, action, ev].join(' ');
+  var scope = matched(text, SCOPE_WORDS);
+  var lead = matched(text, LEAD_WORDS);
+  var hasEv = evidenceGiven(ev);
+  var evNum = hasEv && mentionsNumber(ev);
+  var evSource = hasEv && ARTIFACT_RE.test(ev);
+
+  var facts = [], checks = [], holds = [];
+
+  /* --- 남길 사실 --- */
+  if (filled(action)) {
+    facts.push({ label: role === 'team' ? '내가 한 몫' : '내가 직접 한 일', text: action });
+  }
+  if (hasEv) {
+    facts.push({ label: evSource ? '확인할 수 있는 근거' : '근거로 적은 것 (출처 확인 필요)', text: ev });
+  }
+
+  /* --- 확인할 것 --- */
+  if (!filled(role)) checks.push({ title: '역할 정하기', detail: '내가 한 일인지, 함께 한 일인지 먼저 고릅니다.' });
+  if (role === 'unknown') checks.push({ title: '역할 확인', detail: '누가 했는지 모른다고 골랐습니다. 확인 전에는 ‘내가 했다’로 쓰지 않습니다.' });
+  if (role === 'other') checks.push({ title: '내 몫 찾기', detail: '이 일에서 내가 실제로 한 행동을 한 줄로 적습니다. 없으면 이 경험은 내보내지 않습니다.' });
+  if ((role === 'me' || role === 'team') && !filled(action)) {
+    checks.push({ title: '내가 직접 한 일 한 줄', detail: '팀이 한 결과 안에서 내가 한 행동을 적습니다. 비어 있으면 결과만 남습니다.' });
+  }
+  if (!filled(role) && !filled(action)) {
+    checks.push({ title: '직접 한 행동', detail: '상황이 아니라 내가 한 동작을 씁니다.' });
+  }
+  if (!filled(ev)) checks.push({ title: '확인할 근거 적기', detail: '숫자 또는 남아 있는 것(표·로그·메일·파일)을 적습니다. 둘 다 없으면 ‘없음’이라고 씁니다.' });
+  if (evNum && !evSource) checks.push({ title: '숫자의 출처 화면', detail: '그 숫자가 나온 화면·집계 파일·표를 함께 적습니다. 출처를 말할 수 없으면 수치를 빼는 편이 안전합니다.' });
+  if (scope.length) {
+    checks.push({ title: '단정 표현 좁히기: ' + scope.join('·'), detail: '‘전체·모두·최초’가 들어 있습니다. 실제 범위가 그만큼인지 확인하고, 아니면 범위를 좁힙니다.' });
+  }
+
+  /* --- 보류할 주장 --- */
+  if (role === 'other') holds.push({ claim: '‘내가 주도했다’는 표현', why: '이 일은 다른 사람이 한 것으로 골랐습니다. 내가 한 행동과 섞지 않습니다.' });
+  if (role === 'unknown') holds.push({ claim: '역할을 밝히는 문장', why: '누가 했는지 확인되지 않았습니다. 확인 전에는 팀 성과로만 적습니다.' });
+  if (role === 'team' && !filled(action)) holds.push({ claim: '‘내가 했다’로 읽히는 문장', why: '함께 한 일로 골랐는데 내가 직접 한 행동이 비어 있습니다.' });
+  if (lead.length && role !== 'me') {
+    holds.push({ claim: '‘' + lead.join('·') + '’ 같은 표현', why: '역할이 ‘' + (roleName(role) || '고르지 않음') + '’입니다. 이 표현은 면접에서 바로 확인됩니다.' });
+  }
+  if (mentionsNumber(draft) && !hasEv) {
+    var dm = draft.match(NUMBER_RE);
+    holds.push({ claim: '초안의 수치 표현' + (dm ? ' “' + dm[0] + '”' : ''), why: '초안에 숫자 표현이 있는데, 넣은 근거로는 확인되지 않았습니다.' });
+  }
+  if (evNum && !evSource) holds.push({ claim: '출처가 없는 수치', why: '근거 칸에 숫자는 있는데 그 숫자가 나온 화면·표·파일은 적혀 있지 않습니다.' });
+  if (!hasEv) holds.push({ claim: '결과를 단정하는 문장', why: '확인된 근거가 비어 있습니다. ‘집계 전’으로 남깁니다.' });
+
+  /* --- 면접 질문 3개 --- */
+  var asks = [];
+  asks.push({ q: '누가 최종 확정했나요?', why: '승인 권한이 내게 없었다면 문장은 ‘전달했다’로 남깁니다.' });
+  asks.push(role === 'me'
+    ? { q: '직접 선택한 방법은 무엇인가요?', why: '주도성은 결과가 아니라 ‘내가 고른 지점’에서 나옵니다.' }
+    : { q: '이 일에서 내가 한 부분과 다른 사람이 한 부분은 각각 무엇인가요?', why: '나눠 말할 수 있어야 팀 성과를 내 성과로 쓰지 않습니다.' });
+  asks.push(evNum && !evSource
+    ? { q: '그 숫자는 언제, 어떤 화면에서 확인했나요?', why: '출처를 말할 수 없는 수치는 빼는 편이 안전합니다.' }
+    : { q: '확인할 수 있는 결과물은 어디까지인가요?', why: '표·로그·메일처럼 남아 있는 것을 먼저 적습니다.' });
+
+  return {
+    role: role, roleName: roleName(role),
+    facts: facts, checks: checks, holds: holds, asks: asks,
+    items: countItems(s),
+    empty: !(filled(role) || filled(draft) || filled(action) || filled(ev))
+  };
+}
+
+/* =========================================================================
+   2) 화면
+   ========================================================================= */
+function esc(v) {
+  return String(v === null || v === undefined ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+var state = { role: '', draft: '', action: '', evidence: '' };
+var el = {};
+var toastTimer = null;
+
+function need(id) { return document.getElementById(id); }
+
+function readInputs() {
+  state.draft = el.draft && typeof el.draft.value === 'string' ? el.draft.value : '';
+  state.action = el.action && typeof el.action.value === 'string' ? el.action.value : '';
+  state.evidence = el.evidence && typeof el.evidence.value === 'string' ? el.evidence.value : '';
+}
+
+function paintRole() {
+  if (!el.roleGroup) return;
+  var nodes = el.roleGroup.querySelectorAll ? el.roleGroup.querySelectorAll('button') : [];
+  for (var i = 0; i < nodes.length; i++) {
+    var b = nodes[i];
+    var on = b.getAttribute('data-role') === state.role;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+
+function paintCount() {
+  readInputs();
+  if (el.itemCount) el.itemCount.textContent = String(countItems(state));
+}
+
+function toast(msg) {
+  if (!el.toast) return;
+  el.toast.textContent = msg;
+  el.toast.hidden = false;
+  if (typeof setTimeout === 'function') {
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { if (el.toast) el.toast.hidden = true; }, 2600);
+  }
+}
+
+function renderList(target, rows, kind) {
+  if (!target) return;
+  if (!rows.length) {
+    target.innerHTML = '<div class="item empty"><span class="k">·</span><p>없습니다.</p></div>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    if (kind === 'facts') {
+      html += '<div class="item"><span class="k">●</span><p>' + esc(r.text) + '<span class="lab">' + esc(r.label) + '</span></p></div>';
+    } else if (kind === 'checks') {
+      html += '<div class="item"><span class="k">○</span><p>' + esc(r.title) + '<span class="why">' + esc(r.detail) + '</span></p></div>';
+    } else if (kind === 'holds') {
+      html += '<div class="item hold"><span class="k">◆</span><p>' + esc(r.claim) + '<span class="why">' + esc(r.why) + '</span></p></div>';
+    } else {
+      html += '<div class="q"><span class="no">' + esc(pad2(i + 1)) + '</span><p>' + esc(r.q) + '<span class="why">' + esc(r.why) + '</span></p></div>';
+    }
+  }
+  target.innerHTML = html;
+}
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+function render(res) {
+  if (!el.result) return;
+  el.result.hidden = false;
+  if (el.resultSub) el.resultSub.textContent = '경험 1건 · 항목 ' + res.items + ' / ' + MAX_ITEMS + ' · 무료판은 1단계만';
+  if (el.cFacts) el.cFacts.textContent = String(res.facts.length);
+  if (el.cChecks) el.cChecks.textContent = String(res.checks.length);
+  if (el.cHolds) el.cHolds.textContent = String(res.holds.length);
+  if (el.nFacts) el.nFacts.textContent = res.facts.length + '개';
+  if (el.nChecks) el.nChecks.textContent = res.checks.length + '개';
+  if (el.nHolds) el.nHolds.textContent = res.holds.length + '개';
+  renderList(el.lFacts, res.facts, 'facts');
+  renderList(el.lChecks, res.checks, 'checks');
+  renderList(el.lHolds, res.holds, 'holds');
+  renderList(el.lAsks, res.asks, 'asks');
+}
+
+function runCheck() {
+  readInputs();
+  var res = evaluate(state);
+  if (res.empty) {
+    render(res);
+    toast('칸을 하나도 채우지 않았습니다. 초안이나 세 항목 중 하나를 적어 주세요.');
+    return;
+  }
+  render(res);
+  if (el.result && el.result.scrollIntoView && typeof el.result.scrollIntoView === 'function') {
+    try { el.result.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* 구형 브라우저 */ }
+  }
+}
+
+function fillExample() {
+  state.role = EXAMPLE.role;
+  if (el.draft) el.draft.value = EXAMPLE.draft;
+  if (el.action) el.action.value = EXAMPLE.action;
+  if (el.evidence) el.evidence.value = EXAMPLE.evidence;
+  paintRole();
+  paintCount();
+  runCheck();
+  toast('가상 예시를 채웠습니다. 값을 고치면 판정이 바로 바뀝니다.');
+}
+
+function clearAll() {
+  state.role = '';
+  if (el.draft) el.draft.value = '';
+  if (el.action) el.action.value = '';
+  if (el.evidence) el.evidence.value = '';
+  paintRole();
+  paintCount();
+  if (el.result) el.result.hidden = true;
+  if (el.fallback) el.fallback.hidden = true;
+  toast('입력을 지웠습니다.');
+}
+
+function showFallback() {
+  if (el.fallback) el.fallback.hidden = false;
+  if (el.promptText) {
+    el.promptText.value = FREE_PROMPT;
+    if (typeof el.promptText.focus === 'function') el.promptText.focus();
+    if (typeof el.promptText.select === 'function') el.promptText.select();
+  }
+}
+
+function copyPrompt() {
+  var nav = (typeof navigator !== 'undefined') ? navigator : null;
+  var clip = nav && nav.clipboard;
+  if (clip && typeof clip.writeText === 'function') {
+    var p = clip.writeText(FREE_PROMPT);
+    if (p && typeof p.then === 'function') {
+      p.then(function () { toast('3단계 지시문을 복사했습니다. 내가 쓴 문장은 들어 있지 않습니다.'); },
+             function () { showFallback(); }).catch(function () { showFallback(); });
+      return;
+    }
+  }
+  showFallback();
+}
+
+function bind() {
+  el.draft = need('draft');
+  el.action = need('action');
+  el.evidence = need('evidence');
+  el.roleGroup = need('roleGroup');
+  el.itemCount = need('itemCount');
+  el.result = need('result');
+  el.resultSub = need('resultSub');
+  el.cFacts = need('cFacts');
+  el.cChecks = need('cChecks');
+  el.cHolds = need('cHolds');
+  el.nFacts = need('nFacts');
+  el.nChecks = need('nChecks');
+  el.nHolds = need('nHolds');
+  el.lFacts = need('lFacts');
+  el.lChecks = need('lChecks');
+  el.lHolds = need('lHolds');
+  el.lAsks = need('lAsks');
+  el.fallback = need('fallback');
+  el.promptText = need('promptText');
+  el.toast = need('toast');
+
+  var inputs = [el.draft, el.action, el.evidence];
+  for (var i = 0; i < inputs.length; i++) {
+    if (inputs[i] && typeof inputs[i].addEventListener === 'function') {
+      inputs[i].addEventListener('input', paintCount);
+    }
+  }
+
+  if (el.roleGroup && typeof el.roleGroup.addEventListener === 'function') {
+    el.roleGroup.addEventListener('click', function (ev) {
+      var node = ev && ev.target;
+      while (node && node !== el.roleGroup) {
+        var r = node.getAttribute ? node.getAttribute('data-role') : null;
+        if (r) {
+          state.role = (state.role === r) ? '' : r;
+          paintRole();
+          paintCount();
+          return;
+        }
+        node = node.parentNode;
+      }
+    });
+  }
+
+  var runBtn = need('runBtn');
+  if (runBtn && typeof runBtn.addEventListener === 'function') runBtn.addEventListener('click', runCheck);
+  var exampleBtn = need('exampleBtn');
+  if (exampleBtn && typeof exampleBtn.addEventListener === 'function') exampleBtn.addEventListener('click', fillExample);
+  var clearBtn = need('clearBtn');
+  if (clearBtn && typeof clearBtn.addEventListener === 'function') clearBtn.addEventListener('click', clearAll);
+  var promptBtn = need('promptBtn');
+  if (promptBtn && typeof promptBtn.addEventListener === 'function') promptBtn.addEventListener('click', copyPrompt);
+
+  if (el.promptText) el.promptText.value = FREE_PROMPT;
+  paintCount();
+}
+
+var DEMO = {
+  MAX_ITEMS: MAX_ITEMS,
+  MAX_BLOCKS: MAX_BLOCKS,
+  FREE_PROMPT: FREE_PROMPT,
+  EXAMPLE: EXAMPLE,
+  evaluate: evaluate,
+  countItems: countItems,
+  esc: esc,
+  state: state
+};
+
+if (typeof window !== 'undefined') { window.__demo = DEMO; }
+if (typeof document !== 'undefined' && document && typeof document.addEventListener === 'function') {
+  document.addEventListener('DOMContentLoaded', bind);
+} else if (typeof document !== 'undefined' && document) {
+  bind();
+}
+</script>
+</body>
+</html>
