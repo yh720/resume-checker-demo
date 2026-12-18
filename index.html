@@ -18,201 +18,22 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F6F2E9">
 <meta name="robots" content="index,follow">
-<style>
-/* =========================================================================
-   내가 한 일 · 점검기 — 무료 라이트 (1단계)
-   유료판(내가한일_자소서_점검기.html)과 같은 화면 규칙을 씁니다.
-   외부 요청 0 / 브라우저 저장소 0 / 입력값은 이 페이지 안에서만 계산됩니다.
-   ========================================================================= */
-:root{
-  --paper:#F6F2E9;
-  --card:#FFFDF7;
-  --ink:#17191B;
-  --body:#3A3F42;
-  --muted:#6C7175;
-  --rule:#DBD3C2;
-  --rule-2:#BFB4A0;
-  --seal:#A3342A;
-  --seal-bg:#F1E2DC;
-  --mark:#EFE5CC;
-  --w:648px;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--paper);color:var(--body);
-  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
-  font-size:15.5px;line-height:1.74;letter-spacing:-.005em;
-  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;
-}
-h1,h2,h3,h4{color:var(--ink);letter-spacing:-.028em;line-height:1.3}
-p{margin:0 0 14px}
-a{color:var(--ink)}
-b,strong{font-weight:700}
-[hidden]{display:none!important}
-.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:99}
-.skip:focus{left:8px;top:8px}
-
-/* ---- 상단 ---- */
-.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
-.top-in{max-width:var(--w);margin:0 auto;display:flex;align-items:center;gap:10px;padding:13px 20px}
-.brand{font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
-.brand i{font-style:normal;color:var(--rule-2);margin:0 3px}
-.badge{margin-left:auto;flex:0 0 auto;font-size:10.5px;letter-spacing:.1em;font-weight:700;color:var(--seal);border:1px solid var(--seal);background:var(--seal-bg);border-radius:2px;padding:2px 7px}
-
-/* ---- 본문 틀 ---- */
-.view{max-width:var(--w);margin:0 auto;padding:32px 20px 72px}
-footer.foot{max-width:var(--w);margin:0 auto;padding:14px 20px 44px;font-size:11.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--rule)}
-footer.foot p{margin:0 0 6px}
-
-/* ---- 소개 ---- */
-.kicker{margin:0 0 16px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);font-weight:700}
-h1{font-size:clamp(25px,6.4vw,36px);line-height:1.27;margin:0 0 16px;font-weight:700}
-h1 em{font-style:normal;box-shadow:inset 0 -.3em 0 var(--mark)}
-.lede{font-size:15.5px;line-height:1.78;color:var(--body);margin:0 0 20px;max-width:33em}
-.meta-strip{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 26px;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:12px;color:var(--muted)}
-.meta-strip span{display:inline-flex;align-items:center;gap:6px}
-.meta-strip span::before{content:"";width:4px;height:4px;background:var(--rule-2);border-radius:50%}
-
-/* ---- 버튼 ---- */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:1px solid var(--ink);border-radius:3px;background:var(--ink);color:#FBF7EE;font:inherit;font-size:15px;font-weight:700;letter-spacing:-.02em;cursor:pointer;text-align:center}
-.btn:active{transform:translateY(1px)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-2)}
-.btn.small{min-height:38px;padding:0 13px;font-size:12.5px;font-weight:600}
-.btn.small.ghost{color:var(--body)}
-.btn:disabled{opacity:.4;cursor:default;transform:none}
-.btn.wide{width:100%}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-
-/* ---- 경험 블록 ---- */
-.blockhd{display:flex;align-items:baseline;gap:8px;margin:0 0 14px;padding-top:11px;border-top:1px solid var(--ink)}
-.blockhd h2{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.blockhd .n{margin-left:auto;font-size:11px;color:var(--muted);letter-spacing:-.01em}
-.blockhd .n b{color:var(--ink)}
-.field{margin:0 0 20px}
-.field > label,.field > .lab{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:0 0 5px}
-.field .no{display:inline-block;font-size:10px;letter-spacing:.08em;color:var(--seal);font-weight:700;margin-right:5px}
-.field .hint{display:block;font-size:12.5px;color:var(--muted);line-height:1.62;margin:5px 0 0}
-.input,.area{width:100%;background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:10px 12px;font:inherit;font-size:15px;color:var(--ink);line-height:1.62}
-.area{min-height:70px;resize:vertical;display:block}
-.input::placeholder,.area::placeholder{color:#A6A9A8}
-.input:focus,.area:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.seg{display:grid;gap:6px;grid-template-columns:1fr 1fr}
-@media(min-width:560px){.seg{grid-template-columns:1fr 1fr 1fr 1fr}}
-.seg button{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:9px 11px;font:inherit;font-size:13px;color:var(--body);cursor:pointer;text-align:left;line-height:1.35;min-height:44px}
-.seg button b{display:block;color:var(--ink);font-size:13px}
-.seg button small{display:block;font-size:11px;color:var(--muted)}
-.seg button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-
-/* 잠긴 칸 */
-.locked{margin:0 0 22px;padding:12px 14px;border:1px dashed var(--rule-2);border-radius:3px;background:#F4F0E6}
-.locked p{margin:0 0 10px;font-size:12.5px;line-height:1.66;color:var(--muted)}
-.locked b{color:var(--ink)}
-.locked .row{gap:8px}
-.locked a{font-size:12.5px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.actions{display:grid;gap:8px;margin:0 0 10px}
-@media(min-width:560px){.actions{grid-template-columns:1.2fr 1fr}}
-.actions .btn{min-height:50px}
-.note{margin:0;font-size:12px;color:var(--rule-2);line-height:1.6}
-
-/* ---- 결과 ---- */
-.result{margin:34px 0 0}
-.rhd{display:flex;align-items:flex-start;gap:10px;margin:0 0 14px;padding-top:11px;border-top:1px solid var(--ink)}
-.rhd h2{margin:0;font-size:15px}
-.rhd .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px}
-.stamp{margin-left:auto;flex:0 0 auto;transform:rotate(-5deg);border:2px solid var(--seal);color:var(--seal);border-radius:3px;padding:4px 8px;font-size:9.5px;letter-spacing:.14em;font-weight:700;line-height:1.25;text-align:center;opacity:.85}
-.counts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);border-radius:3px;overflow:hidden;margin:0 0 8px;background:var(--card)}
-.counts > div{padding:12px 10px 11px;border-right:1px solid var(--rule)}
-.counts > div:last-child{border-right:0}
-.counts b{display:block;font-size:22px;line-height:1.15;color:var(--ink);font-weight:700}
-.counts span{font-size:11px;color:var(--muted);letter-spacing:-.01em}
-.counts-cap{margin:0 0 26px;font-size:11.5px;color:var(--rule-2)}
-.block{margin:0 0 28px;position:relative}
-.block-h{display:flex;align-items:baseline;gap:7px;margin:0 0 10px;padding-top:11px;border-top:1px solid var(--ink)}
-.block-h .sym{font-size:10px;color:var(--seal);line-height:1}
-.block-h h3{margin:0;font-size:12px;letter-spacing:.1em;color:var(--ink);text-transform:uppercase}
-.block-h .n{margin-left:auto;font-size:11px;color:var(--muted)}
-.item{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--rule)}
-.item:first-of-type{border-top:0;padding-top:2px}
-.item .k{flex:0 0 auto;width:12px;text-align:center;font-size:9px;line-height:2.1;color:var(--seal)}
-.item p{margin:0;font-size:14.5px;line-height:1.66;color:var(--ink);overflow-wrap:anywhere}
-.item .lab{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;letter-spacing:.01em}
-.item .why{display:block;font-size:12.5px;line-height:1.6;color:var(--muted);margin-top:3px}
-.item.hold p{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--seal);text-decoration-thickness:1px}
-.item.empty p{color:var(--muted)}
-.q{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
-.q:first-of-type{border-top:0;padding-top:2px}
-.q .no{flex:0 0 auto;font-size:10.5px;letter-spacing:.08em;font-weight:700;color:var(--seal);padding-top:5px}
-.q p{margin:0;font-size:15.5px;color:var(--ink);font-weight:700;line-height:1.5;letter-spacing:-.015em}
-.q .why{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:4px;letter-spacing:0}
-
-/* ---- AI 지시문 ---- */
-.ai{margin:0 0 30px;padding:14px;border:1px solid var(--rule);border-radius:3px;background:var(--card)}
-.ai h3{margin:0 0 6px;font-size:13.5px}
-.ai p{margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.66}
-.ai .row{margin:0 0 0}
-.ai .fallback{margin:12px 0 0;padding:10px;border:1px solid var(--rule);border-radius:3px;background:#F4F0E6}
-.ai .fallback textarea{width:100%;min-height:190px;background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:10px;font:inherit;font-size:12.5px;line-height:1.75;color:var(--ink)}
-.ai .fallback p{margin:0 0 8px;font-size:12px;color:var(--body)}
-
-/* ---- CTA ---- */
-.cta-box{margin:0 0 20px;border:1px solid var(--ink);border-radius:3px;background:var(--seal-bg);padding:16px}
-.cta-box h3{margin:0 0 8px;font-size:15px}
-.cta-box p{margin:0 0 12px;font-size:13px;color:var(--body);line-height:1.7}
-.cta-box ul{margin:0 0 14px;padding:0 0 0 16px;font-size:13px;line-height:1.7;color:var(--body)}
-.cta-box li{margin:0 0 4px}
-.buy{display:grid;gap:8px;grid-template-columns:1fr}
-@media(min-width:560px){.buy{grid-template-columns:repeat(3,1fr)}}
-.buy a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:3px;background:var(--card);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;text-align:center}
-.buy a.primary{background:var(--ink);color:#FBF7EE}
-.cta-note{margin:10px 0 0;font-size:11.5px;color:var(--muted)}
-
-/* ---- 워터마크 · 토스트 ---- */
-.wm{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;opacity:.55}
-.wm span{position:absolute;left:-20%;top:34%;width:140%;transform:rotate(-18deg);font-size:11px;letter-spacing:.3em;color:var(--rule-2);white-space:nowrap;text-align:center}
-.result > *:not(.wm){position:relative;z-index:1}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#FBF7EE;font-size:13px;padding:11px 16px;border-radius:3px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 6px 20px rgba(23,25,27,.18)}
-.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-
-@media (max-width:390px){
-  .top-in{padding:12px 16px}
-  .brand{font-size:12.5px}
-  .view{padding:26px 16px 64px}
-  footer.foot{padding-left:16px;padding-right:16px}
-}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-
-<header class="top">
-  <div class="top-in">
-    <span class="brand">내가 한 일<i>·</i>점검기</span>
-    <span class="badge">무료 체험 · 1단계</span>
-  </div>
-</header>
-
-<main id="main">
-  <section class="view">
-    <p class="kicker">자소서 한 줄, 면접에서 다시 묻는다면</p>
-    <h1>“팀에서<br>직접 <em>하신 일</em>은요?”</h1>
-    <p class="lede">“팀이 해냈다”까지는 술술 써지는데, 내 차례에서 막히나요? 자소서 한 문장을 넣어 보세요. <b>남길 말</b>과 <b>다시 볼 말</b>을 나누고 면접 <b>질문 3개</b>로 이어집니다. 가입도 로그인도 필요 없어요.</p>
-
-    <div class="meta-strip">
-      <span>경험 한 건</span>
-      <span>역할·행동·근거 3칸</span>
-      <span>서버로 보내지 않음</span>
-      <span>입력 저장 안 함</span>
-    </div>
-
-    <div class="blockhd">
-      <h2>어느 문장이 걸리나요?</h2>
-      <span class="n">채운 칸 <b id="itemCount">0</b> / 3</span>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no"><link rel="icon" href="data:,"><style>*{box-sizing:border-box}
+:root{--bg:#f4f3ec;--paper:#fffef9;--ink:#142f29;--green:#115941;--soft:#e2ecdf;--line:#ccd3c8;--red:#ac3b20;--sun:#edfb98;--dim:#50635e;--mono:"IBM Plex Mono",D2Coding,ui-monospace,monospace;--max:1160px;color:var(--ink);background:var(--bg);font:16px/1.62 Pretendard,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.02em}
+body,h1,h2,h3,p,figure,fieldset,blockquote{margin:0}body{padding:0 22px}a{color:var(--green);text-underline-offset:4px}button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}button,select{cursor:pointer}button{background:none;border:0;padding:0;line-height:1.4;min-height:44px;font-weight:700}button:hover{color:var(--green);text-decoration:underline;text-underline-offset:5px}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #b94f1d;outline-offset:4px}button:disabled{cursor:default;opacity:.5}[hidden]{display:none!important}.skip{position:absolute;top:-200px}.skip:focus{top:6px;background:white;z-index:5;padding:12px}.top,main,footer{max-width:var(--max);margin:auto}.top,.brand,.row,.spread,.actions,.block-h,.bar,.trail{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top,.spread,.bar{justify-content:space-between}.top{padding:16px 0;border-bottom:1.5px solid var(--ink);font-size:14px}.brand{font-weight:800;font-size:18px;letter-spacing:-.045em;gap:10px}.logomark{width:30px;height:30px}.brand small{border-left:1px solid var(--line);padding-left:12px}.dim,small,.hint,.note,.sub{font-size:13px;color:var(--dim)}.tag,.kicker,.step,.num{font:700 12px/1.5 var(--mono);letter-spacing:.03em;color:var(--green)}.tag{display:inline-flex;align-items:center;gap:7px}.tag:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green)}.kicker{font-size:13px}.hero{margin:34px 0 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:22px}.hero h1{font-size:clamp(28px,3.4vw,45px);line-height:1.26;letter-spacing:-.065em;margin:8px 0}em{font-style:normal;position:relative;color:var(--green);background:linear-gradient(transparent 72%,#dfefa4 0)}.lead{font-size:16px;color:var(--dim)}h2{font-size:23px;letter-spacing:-.045em;line-height:1.4}h3{font-size:17px;line-height:1.45}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:start}.grid>*{min-width:0}
+.sheet,.panel{padding:clamp(18px,2.3vw,32px);border:1px solid var(--line);background:var(--paper);border-radius:13px}.panel{color:#fffef8;background:var(--ink);border-color:var(--ink)}.panel .dim,.panel .hint,.panel small{color:#bfd4cc}.panel .kicker,.panel .num{color:var(--sun)}.panel button:hover{color:var(--sun)}.panel :focus-visible{outline-color:var(--sun)}.panel .btn{color:var(--ink);background:var(--sun)}.panel .btn:hover{color:var(--ink);background:white}.panel .line{border-color:#426158}.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:12px 20px;background:var(--green);color:white;border-radius:7px;min-height:48px;font-size:15px;line-height:1.45}.btn:hover{background:var(--ink);color:white;text-decoration:none}.btn.ghost,.ghost{background:transparent;color:var(--green);border:1px solid #9caf9f}.btn.ghost:hover,.ghost:hover{background:var(--soft);color:var(--ink)}.btn.small{font-size:14px;min-height:44px;padding:9px 14px}.linkbtn{font-size:14px;text-decoration:underline;text-underline-offset:4px}.field{margin:18px 0 0;min-width:0}.field label,.lab,legend{font-size:15px;font-weight:700}.field>label,.field>.lab,.hint,small{display:block}.hint{margin-top:5px}.field .no{margin-right:6px;color:var(--green)}textarea,input,select{background:white;display:block;border:1px solid #aebdb1;border-radius:6px;min-width:0;width:100%;padding:11px 13px;margin-top:7px;font-size:16px;line-height:1.54;resize:vertical;color:var(--ink)}input,select{min-height:45px}textarea::placeholder,input::placeholder{color:#66776e;opacity:1}textarea:focus,input:focus,select:focus{outline:2px solid var(--green);outline-offset:1px}.line{border-top:1px solid var(--line);margin:21px 0}.actions{margin-top:20px}.actions .btn{flex:1}.note{margin-top:14px}.toast{pointer-events:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#132b25;color:#fff;border:1px solid #81978b;max-width:92%;width:max-content;padding:14px 20px;z-index:10;border-radius:6px;box-shadow:0 5px 24px #142f2925}footer{font-size:13px;border-top:1px solid var(--line);padding:22px 0 32px;margin-top:40px;color:var(--dim)}.stamp{font:600 12px var(--mono);color:var(--green);letter-spacing:.08em}.slip{margin:20px 0;padding:20px;color:var(--ink);background:var(--paper);border-left:5px solid var(--sun)}.slip p{white-space:pre-wrap}.slip .num{color:var(--green)}.slip .dim{color:var(--dim)}.section{margin-top:26px}.section>h2{margin-bottom:16px}.section p+p{margin-top:6px}.steps{display:flex;gap:16px;align-items:center}.steps button{color:var(--dim);font-size:14px;border-bottom:3px solid transparent}.steps button[aria-current=step]{border-color:var(--green);color:var(--ink)}.error{color:var(--red);font-size:14px;font-weight:700;margin:8px 0}.mono{font:13px/1.65 var(--mono)}.twin{display:grid;grid-template-columns:1fr 1fr;gap:14px}.twin>*{min-width:0}.example{border-bottom:1px solid var(--line);padding:8px 0}.big{font-size:clamp(21px,2.3vw,31px);font-weight:730;line-height:1.46;letter-spacing:-.04em}.gap{margin-top:12px}.preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:410px;overflow:auto;border-radius:6px;background:#f6f7f3;padding:16px;border:1px solid var(--line)}details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700;padding:8px 0}details p{padding:8px 0;font-size:15px}.muted{color:var(--dim);font-size:14px}dialog{width:min(450px,90%);background:var(--paper);padding:26px;color:var(--ink);border:1px solid var(--line);border-radius:12px}dialog::backdrop{background:#05181288}
+@media(max-width:840px){.grid{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column;gap:10px;margin:22px 0}.hero h1{font-size:clamp(27px,5.3vw,38px)}.grid{gap:16px}.brand small{display:none}.steps{gap:11px}.top{padding:12px 0}.sheet,.panel{padding:20px}.lead{font-size:15px}}
+@media(max-width:540px){body{padding:0 14px}.twin{grid-template-columns:1fr;gap:0}.brand{font-size:16px}.tag{font-size:11px}.sheet,.panel{padding:17px}.actions{align-items:stretch;flex-direction:column}.actions .btn{width:100%}.field{margin-top:15px}.btn{font-size:15px}.step{font-size:11px}.top{gap:7px}.steps{width:100%;justify-content:space-between}.hero{margin:17px 0}.top .row{gap:8px}.slip{padding:14px}}
+@media(prefers-reduced-motion:no-preference){button,textarea,input{transition:background .15s,border-color .15s,transform .15s}}
+@media print{.top,.hero button,button,.toast,dialog,.skip,.actions{display:none!important}.grid{display:block}.sheet,.panel{border:1px solid #999;color:#111;background:white;margin:12px 0}.panel *{color:#222!important}body{padding:0;background:white}}.demohead{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin:25px 0}.demohead h1{font-size:clamp(29px,3.65vw,51px);line-height:1.28;letter-spacing:-.06em;margin:7px 0}.demohead h1 br{display:none}.demohead .lede{font-size:16px;color:var(--dim)}.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.seg button{padding:10px 4px;font-size:14px;background:#f2f4ec;border-radius:7px;border:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--green);color:white}.seg small{display:none}.seg [aria-pressed=true] small{color:white}.blockhd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--line);padding-bottom:13px}.n{font-size:13px;color:var(--dim)}#itemCount{color:var(--green)}.field>.hint{display:block}.field textarea{min-height:64px;max-height:210px}.field #draft{height:74px}.field{margin-top:15px}.actions{margin-top:17px}.actions .btn{flex:auto}.exampleBtn{white-space:nowrap}.board{padding:27px;position:sticky;top:14px}.board .bar{margin-bottom:12px}.board .big{margin:5px 0 18px}.boardtext{max-height:150px;overflow:auto;white-space:pre-wrap;font-size:17px;line-height:1.7}.board label{display:block;color:var(--sun);margin:14px 0 6px;font-size:13px;font-weight:700}.board .slip{margin:12px 0;padding:18px;background:#fffef8;border:0;border-radius:3px;position:relative}.slip .boardtext{font-size:18px;color:#553226;font-weight:700}.slip mark{background:#ffdbc9;text-decoration:underline 2px #bb4e2e;text-underline-offset:4px;color:inherit}.tiles{display:flex;align-items:center;gap:6px}.tiles span{height:5px;width:27px;background:#d3dacf}.tiles .on{background:var(--green)}.tiles b{margin-left:4px}.board .pick{font-size:13px;font-weight:700;color:var(--sun)}.board .dim{font-size:14px}.board .dim b{color:white}.board .line{margin:17px 0}.proof{border:1px solid #6a887b;padding:10px 14px;border-left:3px solid var(--sun)}.result{padding:26px 0;scroll-margin-top:10px}.rhd,.counts{display:flex;align-items:center;gap:16px;justify-content:space-between}.rhd h2{font-size:28px}.sub{display:block;margin-top:6px;font-weight:400}.wm,.stamp{display:none}.counts{margin-top:18px;gap:0;background:var(--ink);border-radius:8px;color:white}.counts div{padding:12px;flex:1;text-align:center}.counts div+div{border-left:1px solid #537267}.counts b{font:700 25px var(--mono);color:var(--sun);margin-right:10px}.counts span,.counts-cap{font-size:14px}.counts-cap{text-align:right;color:var(--dim);margin:6px 0 18px}.block{border-top:1px solid var(--line);display:grid;grid-template-columns:225px 1fr;gap:14px;padding:18px 0}.block-h{align-self:start}.block-h .n{margin-left:auto}.sym,.k,.no{color:var(--green)}#bHolds .sym,.hold .k{color:var(--red)}.q,.item{display:flex;gap:14px;padding:6px 10px}.item .lab,.why{display:block;color:var(--dim);font-size:14px;font-weight:400}.q p{font-weight:700}.q .no{font:700 15px var(--mono)}.empty{color:var(--dim)}.ai,.cta-box{padding:22px;margin:12px 0;border:1px solid var(--line);background:var(--paper);border-radius:8px}.ai p,.cta-box p,.cta-box li{font-size:15px;margin:6px 0}.buy{display:flex;gap:12px;flex-wrap:wrap}.buy button{font-size:14px;text-decoration:underline;color:var(--green)}#yh-qa{max-width:100%;margin-top:25px}#yh-qa h2{margin-bottom:15px}.examplefix{background:#f6f5ee;border:1px solid var(--line);padding:15px}.slip>span{display:block;margin-bottom:7px}.result .spread{margin-bottom:10px}.demohead .btn{font-size:14px}.draw{color:var(--sun);font-size:27px;font-weight:800;letter-spacing:-.06em}.notes{font-size:13px;color:var(--dim);margin-top:20px}.mini{font-size:12px}
+@media(max-width:930px){.seg{grid-template-columns:1fr 1fr}.demohead .lede{font-size:15px}.board{padding:20px}}@media(max-width:840px){.board{position:static}.demohead{display:block}.demohead button{margin-top:13px}.demohead .lede{max-width:600px}.block{grid-template-columns:1fr}.seg{grid-template-columns:repeat(4,1fr)}.block-h{padding-bottom:6px}}@media(max-width:550px){.demohead h1 br{display:block}.demohead{margin:18px 0}.demohead h1{font-size:35px}.seg{grid-template-columns:1fr 1fr}.counts b,.counts span{display:block;margin:0}.counts span{font-size:12px}.board .big{font-size:21px}.blockhd h2{font-size:19px}.item,.q{padding:7px 0}.result .rhd h2{font-size:24px}.tiles span{width:13px}.sheet .hint{font-size:12px}.tiles{gap:3px}}</style></head><body spellcheck="false"><a class="skip" href="#main">본문으로 건너뛰기</a><header class="top"><span class="brand"><svg class="logomark" aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#14563f"/><path d="M7 8L15 16L25 6M7 16L15 24L25 14" stroke="#eff9b6" stroke-width="3.4" fill="none"/></svg>내가 한 일 <small>자소서 점검기 · yh 스튜디오</small></span><span class="tag">무료 체험 · 입력 저장 안 함</span></header><main id="main"><div class="demohead"><div><div class="kicker">자소서 점검기　/　경험 한 건</div><h1>팀에서 <br>직접 <em>하신 일</em>은요?</h1><p class="lede">원래 문장과 내가 한 일을 대조하고, 이어질 면접 질문 세 개를 확인하세요.</p></div><button class="btn ghost exampleBtn" type="button" id="exampleBtn">가상 예시로 먼저 해보기　↗</button></div><div class="grid"><section class="sheet"><div class="blockhd">
+      <h2>한 문장 점검</h2>
+      <span class="n tiles"><span></span><span></span><span></span> 채운 칸 <b id="itemCount">0</b> / 3</span>
     </div>
 
     <div class="field">
       <label for="draft">자소서에 쓴 문장 한 줄</label>
-      <textarea id="draft" class="area" rows="3" placeholder="가상 예시 · 행사 접수 때 중복 신청 오류를 절반으로 줄였습니다."></textarea>
+      <textarea autocomplete="off" id="draft" class="area" rows="3" placeholder="가상 예시 · 행사 접수 때 중복 신청 오류를 절반으로 줄였습니다."></textarea>
       <span class="hint">고쳐 쓰기 전에 원래 문장부터 넣어 보세요. 이름과 연락처는 빼고요.</span>
     </div>
 
@@ -229,33 +50,18 @@ h1 em{font-style:normal;box-shadow:inset 0 -.3em 0 var(--mark)}
 
     <div class="field">
       <label for="action"><span class="no">②</span>내가 직접 한 일 · 그날 뭘 했나요?</label>
-      <textarea id="action" class="area" rows="2" placeholder="가상 예시 · 중복으로 보이는 신청 34건에 표시를 해서 담당자에게 표를 보냈습니다."></textarea>
+      <textarea autocomplete="off" id="action" class="area" rows="2" placeholder="가상 예시 · 중복으로 보이는 신청 34건에 표시를 해서 담당자에게 표를 보냈습니다."></textarea>
       <span class="hint">가상 예시 · ‘운영을 맡았다’고 썼다면 한 번만 더 짚어 보세요. 표를 만들었나요, 최종 명단을 정했나요?</span>
     </div>
 
     <div class="field">
       <label for="evidence"><span class="no">③</span>근거 · 다시 열어 볼 기록이 있나요?</label>
-      <textarea id="evidence" class="area" rows="2" placeholder="가상 예시 · 접수표 파일 · 신청 1,240건 중 34건 표시. 실제 중복 건수는 집계 전."></textarea>
+      <textarea autocomplete="off" id="evidence" class="area" rows="2" placeholder="가상 예시 · 접수표 파일 · 신청 1,240건 중 34건 표시. 실제 중복 건수는 집계 전."></textarea>
       <span class="hint">숫자를 썼다면 어디서 셌는지도 적어 주세요. 남은 자료가 없으면 ‘없음’ 한마디면 됩니다.</span>
     </div>
 
-    <div class="locked">
-      <p><b>무료판은 경험 한 건, 여기까지 세 칸이에요.</b> 두 번째 경험도 연습하고 싶다면 전체판에서 상황과 맡은 일, 확인된 결과까지 적어 보세요. 직무별 가상 사례 6건과 질문 12개, 인쇄용 A4 연습지 4쪽이 들어 있어요.</p>
-      <div class="row">
-        <a href="https://litt.ly/younghoon_studio/sale/SkgJrxa" target="_blank" rel="noopener">리틀리에서 전체판 보기</a>
-        <a href="https://www.groble.im/products/8bs67f" target="_blank" rel="noopener">그로블</a>
-        <a href="https://www.latpeed.com/products/-zEy9" target="_blank" rel="noopener">래피드</a>
-      </div>
-    </div>
-
-    <div class="actions">
-      <button class="btn" type="button" id="runBtn">내 문장 점검하기</button>
-      <button class="btn ghost" type="button" id="exampleBtn">가상 예시로 먼저 해보기</button>
-    </div>
-    <p class="note">적은 내용과 표현 사전을 대조해요. 범위가 큰 말, 주도했다는 표현, 숫자 등을 살핍니다. 채용 결과를 예측하거나 직무 적합도에 점수를 매기지 않아요.</p>
-
-    <section class="result" id="result" hidden aria-live="polite">
-      <div class="wm" aria-hidden="true"><span>무료판 · 1단계 · yh 스튜디오</span></div>
+    <div class="actions"><button class="btn" id="runBtn">내 문장 점검하기　→</button><button id="resetTop" class="btn ghost">지우기</button></div></section><aside class="panel board" aria-labelledby="boardTitle"><div class="bar"><span class="kicker" id="boardTitle">초안과 근거 대조</span><span class="dim" id="mode">가상 예시</span></div><div class="big" id="reviewQ">‘절반’은 어디에서 확인했나요?</div><div class="slip"><span class="num">01　자소서 원문</span><div id="claim" class="boardtext"></div></div><label>02　직접 한 일</label><div id="work" class="boardtext"></div><label>03　기록에 남은 것</label><div id="proof" class="boardtext proof"></div><div class="line"></div><div class="dim" id="advice"></div></aside></div><p class="notes">표현 사전으로 점검합니다. 이름과 연락처는 빼고 입력하세요. 이 창에서만 처리하며 새로고침하면 사라집니다.</p><section class="result" id="result" tabindex="-1" hidden aria-live="polite">
+      <div class="spread"><span class="kicker">02　/　점검 결과</span><button class="linkbtn" id="goBack">위로 돌아가 수정하기 ↑</button></div><div class="wm" aria-hidden="true"><span>무료판 · 1단계 · yh 스튜디오</span></div>
       <div class="rhd">
         <h2>내 문장 다시 보기<span class="sub" id="resultSub">경험 한 건 · 무료 1단계</span></h2>
         <span class="stamp">무료판<br>1단계</span>
@@ -306,38 +112,27 @@ h1 em{font-style:normal;box-shadow:inset 0 -.3em 0 var(--mark)}
           <li>AI 지시문 3종과 보관용 4줄, .txt로 내보내기, 종이에 써 볼 A4 연습지 4쪽</li>
         </ul>
         <div class="buy">
-          <a class="primary" href="https://litt.ly/younghoon_studio/sale/SkgJrxa" target="_blank" rel="noopener">리틀리에서 전체판 확인</a>
-          <a href="https://www.groble.im/products/8bs67f" target="_blank" rel="noopener">그로블</a>
-          <a href="https://www.latpeed.com/products/-zEy9" target="_blank" rel="noopener">래피드</a>
+          <span class="dim" style="align-self:center">리틀리 · 상품명 ‘내가 한 일’</span>
+          <button class="store" data-address="https://www.groble.im/products/8bs67f">그로블 · 주소 보기</button>
+          <button class="store" data-address="https://www.latpeed.com/products/-zEy9">래피드 · 주소 보기</button>
         </div>
-        <p class="cta-note">받은 HTML 파일을 열면 됩니다. 설치나 로그인은 필요 없어요. 가격과 구성은 각 판매처에서 확인해 주세요.</p>
+        <div id="address" hidden><label>판매처 주소 · 새 창에서 직접 열어 주세요<input readonly id="storeUrl"></label></div><p class="cta-note">받은 HTML 파일을 열면 됩니다. 설치나 로그인은 필요 없어요. 가격과 구성은 각 판매처에서 확인해 주세요.</p>
       </div>
 
       <div class="row">
         <button class="btn ghost small" type="button" id="clearBtn">입력한 내용 지우기</button>
       </div>
-    </section>
-  </section>
-
-  <section id="yh-qa" lang="ko" aria-labelledby="yh-qa-title"
-    style="max-width:var(--w, 648px);margin:0 auto;padding:0 20px 40px;font-family:Pretendard,'Noto Sans KR';line-height:1.75;overflow-wrap:anywhere">
+    </section><section id="yh-qa" lang="ko" aria-labelledby="yh-qa-title"
+    >
     <h2 id="yh-qa-title">자소서에 이 말, 써도 될까?</h2>
-    <h3>중복 신청이 의심되는 34건, 오류를 그만큼 줄인 거죠?</h3>
-    <p>가상 예시로, 행사 전날 접수 명단을 정리한다고 해 볼게요. 신청 1,240건 중 이름과 연락처 끝 네 자리가 겹치는 34건에 표시를 해 담당자에게 표를 보냈습니다. 같은 사람인지 확인할 차례는 이제부터죠. 지금 쓸 수 있는 말은 “중복 후보 34건을 표시해 담당자에게 표를 보냈다”까지예요.</p>
-    <h3>다 같이 했는데 ‘저는’으로 시작해도 돼요?</h3>
-    <p>그 뒤에 붙는 동사를 보세요. 위 예시에서 표를 보낸 사람이 나라면 “저는 표를 보냈습니다”는 딱 맞아요. 명단 확정까지 맡았는지는 별개고요.</p>
-    <h3>숫자가 없으면 뭘 적죠?</h3>
-    <p>보낸 메일 한 통은 남아 있나요? ‘누구에게 무엇을 보냈는지’만으로도 한 문장이 됩니다.</p>
-    <h3>아직 자소서를 못 썼는데 무료판부터 볼 수 있나요?</h3>
-    <p>‘가상 예시로 먼저 해보기’를 누르면 세 칸과 결과가 같이 열려요. 내 얘기를 적기 전에 면접 질문부터 읽어 봐도 좋습니다.</p>
-    <h3>점검하면 고친 문장도 나오나요?</h3>
-    <p>문장은 직접 고칩니다. 대신 “누가 최종 확정했나요?”처럼 면접에서 이어질 만한 질문 세 개가 나와요.</p>
-    <h3>창을 닫았다가 다시 이어 쓰려면요?</h3>
-    <p>닫기 전에 필요한 문장을 따로 복사해 두세요. 이 페이지는 입력 내용을 서버에 보내거나 저장하지 않아요.</p>
+    <details><summary>중복 신청이 의심되는 34건, 오류를 그만큼 줄인 거죠?</summary><p>가상 예시로, 행사 전날 접수 명단을 정리한다고 해 볼게요. 신청 1,240건 중 이름과 연락처 끝 네 자리가 겹치는 34건에 표시를 해 담당자에게 표를 보냈습니다. 같은 사람인지 확인할 차례는 이제부터죠. 지금 쓸 수 있는 말은 “중복 후보 34건을 표시해 담당자에게 표를 보냈다”까지예요.</p></details>
+    <details><summary>다 같이 했는데 ‘저는’으로 시작해도 돼요?</summary><p>그 뒤에 붙는 동사를 보세요. 위 예시에서 표를 보낸 사람이 나라면 “저는 표를 보냈습니다”는 딱 맞아요. 명단 확정까지 맡았는지는 별개고요.</p></details>
+    <details><summary>숫자가 없으면 뭘 적죠?</summary><p>보낸 메일 한 통은 남아 있나요? ‘누구에게 무엇을 보냈는지’만으로도 한 문장이 됩니다.</p></details>
+    <details><summary>아직 자소서를 못 썼는데 무료판부터 볼 수 있나요?</summary><p>‘가상 예시로 먼저 해보기’를 누르면 세 칸과 결과가 같이 열려요. 내 얘기를 적기 전에 면접 질문부터 읽어 봐도 좋습니다.</p></details>
+    <details><summary>점검하면 고친 문장도 나오나요?</summary><p>문장은 직접 고칩니다. 대신 “누가 최종 확정했나요?”처럼 면접에서 이어질 만한 질문 세 개가 나와요.</p></details>
+    <details><summary>창을 닫았다가 다시 이어 쓰려면요?</summary><p>닫기 전에 필요한 문장을 따로 복사해 두세요. 이 페이지는 입력 내용을 서버에 보내거나 저장하지 않아요.</p></details>
   </section>
-</main>
-
-<footer class="foot">
+</main><footer class="foot">
   <p><b>내가 한 일 · 점검기</b> 무료판은 자소서 경험 한 건을 1단계까지 다룹니다. © 2026 yh 스튜디오</p>
   <p>점검하는 동안 외부 요청은 없습니다. 입력 내용은 저장되지 않아 새로고침하면 사라져요.</p>
   <p>입력한 말과 표현 사전만 대조하며, 합격 가능성이나 직무 적합도는 계산하지 않아요. 첨삭·코칭이나 합격 보장은 제공하지 않습니다.</p>
@@ -519,8 +314,10 @@ function paintRole() {
 }
 
 function paintCount() {
+  if(el.result) el.result.hidden=true;
   readInputs();
   if (el.itemCount) el.itemCount.textContent = String(countItems(state));
+  preview();
 }
 
 function toast(msg) {
@@ -582,8 +379,9 @@ function runCheck() {
     return;
   }
   render(res);
+  el.result.focus({preventScroll:true});
   if (el.result && el.result.scrollIntoView && typeof el.result.scrollIntoView === 'function') {
-    try { el.result.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* 구형 브라우저 */ }
+    try { el.result.scrollIntoView({ behavior: 'instant', block: 'start' }); } catch (e) { /* 구형 브라우저 */ }
   }
 }
 
@@ -681,9 +479,9 @@ function bind() {
   var runBtn = need('runBtn');
   if (runBtn && typeof runBtn.addEventListener === 'function') runBtn.addEventListener('click', runCheck);
   var exampleBtn = need('exampleBtn');
-  if (exampleBtn && typeof exampleBtn.addEventListener === 'function') exampleBtn.addEventListener('click', fillExample);
+  if (exampleBtn && typeof exampleBtn.addEventListener === 'function') exampleBtn.addEventListener('click', safeFill);
   var clearBtn = need('clearBtn');
-  if (clearBtn && typeof clearBtn.addEventListener === 'function') clearBtn.addEventListener('click', clearAll);
+  if (clearBtn && typeof clearBtn.addEventListener === 'function') clearBtn.addEventListener('click', resetDemo);
   var promptBtn = need('promptBtn');
   if (promptBtn && typeof promptBtn.addEventListener === 'function') promptBtn.addEventListener('click', copyPrompt);
 
@@ -708,6 +506,22 @@ if (typeof document !== 'undefined' && document && typeof document.addEventListe
 } else if (typeof document !== 'undefined' && document) {
   bind();
 }
-</script>
-</body>
-</html>
+
+function preview(){
+  const empty=!filled(state.draft)&&!countItems(state),d=empty?EXAMPLE:state,n=need('claim');
+  n.textContent='';const raw=t(d.draft)||'초안을 적으면 이곳에 보입니다.';
+  const match=raw.match(NUMBER_RE)||raw.match(/주도|총괄|전부|전체|리드|유일/);
+  if(match){n.append(raw.slice(0,match.index));let mark=document.createElement('mark');mark.textContent=match[0];n.append(mark,raw.slice(match.index+match[0].length))}else n.textContent=raw;
+  need('work').textContent=t(d.action)||'직접 수행한 행동을 적어 보세요.';
+  need('proof').textContent=t(d.evidence)||'다시 볼 수 있는 기록은 무엇인가요?';
+  need('mode').textContent=empty?'가상 예시':roleName(d.role)||'내 입력';
+  need('reviewQ').textContent=match?'‘'+match[0].slice(0,36)+'’은 어디에서 확인했나요?':'누가 정했고, 나는 무엇을 했나요?';
+  need('advice').textContent=empty||Object.keys(EXAMPLE).every(k=>d[k]===EXAMPLE[k])?'34건은 표시한 후보 수입니다. 실제 오류가 얼마나 줄었는지는 전후 기록을 대조하세요.':!evidenceGiven(d.evidence)?'기록을 확인할 때까지 숫자와 성과 표현을 따로 두세요.':'초안의 표현과 기록에 있는 사실이 같은 범위를 가리키는지 대조하세요.';
+  document.querySelectorAll('.tiles span').forEach((e,i)=>e.classList.toggle('on',i<countItems(state)))
+}
+function safeFill(){if((countItems(state)||filled(state.draft))&&!confirm('작성한 내용을 가상 예시로 바꿀까요?'))return;fillExample()}
+function resetDemo(){clearAll();need('draft').focus();need('storeUrl').value='';need('address').hidden=true;['lFacts','lChecks','lHolds','lAsks'].forEach(x=>need(x).textContent='')}
+need('goBack').onclick=()=>need('draft').focus();
+need('resetTop').onclick=resetDemo;
+document.querySelectorAll('.store').forEach(b=>b.onclick=()=>{need('address').hidden=false;need('storeUrl').value=b.dataset.address;need('storeUrl').focus();need('storeUrl').select()});
+</script></body></html>
